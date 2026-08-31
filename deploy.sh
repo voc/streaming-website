@@ -5,18 +5,16 @@ if [ "$1" != '--without-validation' ]; then
         command -v $cmd >/dev/null 2>&1 || { echo >&2 "I require $cmd but it's not installed.  Aborting."; exit 1; }
     done
 
+    echo "checking php files for syntax errors:"
+
     find . -name "*.php" | grep -v archive | xargs -n1 php -l
     if [ $? -ne 0 ]; then
         echo "not deploying b0rken php code ;)"
         exit 1
     fi
-
-    find configs/conferences/ -name "*.json" | xargs -n1 python3 -m json.tool > /dev/null
-    if [ $? -ne 0 ]; then
-        echo "not deploying b0rken json configs ;)"
-        exit 1
-    fi
     echo
+    echo "checking json files for validity"
+
     find configs/conferences/ -name "*.json" | xargs -n1 python3 -m json.tool > /dev/null
     if [ $? -ne 0 ] && [ "$1" != '--ignore-json-validation' ]; then
         echo
@@ -49,6 +47,8 @@ if [ `git rev-parse --verify origin/$DEPLOY_BRANCH` != `git rev-parse --verify $
 fi
 
 if ! (git diff --exit-code >/dev/null && git diff --cached --exit-code >/dev/null); then
+    git status
+    echo
     echo "You have uncomitted changes. They would not be deployed."
     echo "do you still which to deploy what's already in the repo? then type yes"
     read -p "" input
