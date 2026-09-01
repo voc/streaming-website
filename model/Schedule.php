@@ -5,6 +5,8 @@ class Schedule
 	private $conference;
 	private $program;
 	private $mapping = null;
+	private $roomGuids = array();
+	private $roomScheduleNames = array();
 
 	public function __construct($conference)
 	{
@@ -81,19 +83,33 @@ class Schedule
 		}
 	}
 
-	public function getRoomSchedule($roomName, $roomGuid) {
+	public function getRoomGuid($roomName) {
+		$this->getSchedule();
+		return isset($this->roomGuids[$roomName]) && $this->roomGuids[$roomName] !== ''
+			? $this->roomGuids[$roomName]
+			: null;
+	}
 
-		// build program, if not realy set
+	public function getRoomSchedule(Room $room) {
+
+		// build program, if not really set
 		if (!isset($this->program)) {
 			$this->getSchedule();
 		}
 
-		return $this->program[$roomName];
+		$roomName = $room->getScheduleName();
+		if (!isset($this->program[$roomName])) {
+			$guid = $room->getId();
+			if ($guid && isset($this->roomScheduleNames[$guid])) {
+				$roomName = $this->roomScheduleNames[$guid];
+			}
+		}
+		return isset($this->program[$roomName]) ? $this->program[$roomName] : [];
 	}
 
 	public function getSchedule()
 	{
-		// reusue already computed schedule, if set.
+		// reuse already computed schedule, if set.
 		if (isset($this->program)) {
 			return $this->program;
 		}
@@ -128,6 +144,13 @@ class Schedule
 
 				if(!in_array($roomName, $rooms))
 					$rooms[] = $roomName;
+
+				if(!isset($this->roomGuids[$roomName])) {
+					$guid = (string)$room['guid'];
+					$this->roomGuids[$roomName] = $guid;
+					if ($guid)
+						$this->roomScheduleNames[$guid] = $roomName;
+				}
 
 				foreach($room->event as $event)
 				{

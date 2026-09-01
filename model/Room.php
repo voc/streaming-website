@@ -21,10 +21,11 @@ class Room
 		$this->guid = $this->get('GUID');
 
 		$schedule = $conference->getSchedule();
-		$talksPerRoom = $schedule->getSchedule();
-		$scheduleName = $this->getScheduleName();
+		if (!$this->guid) {
+			$this->guid = $schedule->getRoomGuid($this->getScheduleName());
+		}
 
-		$this->talks = isset($talksPerRoom[$scheduleName]) ? $talksPerRoom[$scheduleName] : [];
+		$this->talks = $schedule->getRoomSchedule($this);
 	}
 
 	public function getCurrentTalk($now)
