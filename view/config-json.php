@@ -3,10 +3,24 @@
 $OUTPUT_JSON = true;
 
 function formatConference($conference) {
+	$features = array(
+		'embed' => $conference->get('EMBED', false),
+		'relive' => $conference->hasRelive(),
+		'feedback' => $conference->hasFeedback(),
+		'social' => array(
+			'irc' => lowerCaseKeys($conference->get('IRC', null)),
+			'twitter' => lowerCaseKeys($conference->get('TWITTER', null)),
+		),
+	);
+
+	if ($conference instanceof ConferenceJson) {
+		$features = $conference->get('features');
+	}
+
 	return array(
 		'conference' => array(
 			'title' => $conference->getTitle(),
-			'acronym' => $conference->getSlug(),
+			'acronym' => $conference->getAcronym(),
 			'organizer' => $conference->getAuthor(),
 			'description' => $conference->getDescription(),
 			'keywords' => $conference->hasKeywords() ? preg_split('/,\s*/', $conference->getKeywords()) : null,
@@ -15,15 +29,7 @@ function formatConference($conference) {
 			'streamingConfig' => array(
 				//'closed' => null,
 				//'unlisted' => $conference->isUnlisted(),
-				'features' => array(
-					'embed' => $conference->get('EMBED', false),
-					'relive' => $conference->hasRelive(),
-					'feedback' => $conference->hasFeedback(),
-					'chat' => array(
-						'irc' => lowerCaseKeys($conference->get('IRC', null)),
-						'twitter' => lowerCaseKeys($conference->get('TWITTER', null)),
-					),
-				),
+				'features' => $features,
 				'schedule' => lowerCaseKeys($conference->get('SCHEDULE')),
 				'overviewPage' => array(
 					'sections' => formatSections($conference->get('OVERVIEW.GROUPS', [])),
@@ -35,16 +41,38 @@ function formatConference($conference) {
 				),
 				'extraFiles' => $conference->get('EXTRA_FILES'),
 			),
-			'rooms' => formatRooms($conference),
+			'rooms' => formatRooms($conference, $features),
 		),
 	);
 }
 
-function formatRooms($conference) {
+function formatRooms($conference, $features) {
 	$struct = [];
 
 	foreach($conference->getRooms() as $room) {
 		$config = $conference->get('ROOMS.'.$room->getSlug());
+
+		// remove room config key when value is the default value
+		foreach($config as $key => $value) {
+			if (array_key_exists($key, $GLOBALS['CONFIG']['ROOM_DEFAULTS'])
+				 && $value === $GLOBALS['CONFIG']['ROOM_DEFAULTS'][$key]) {
+				unset($config[$key]);
+			}
+		}
+
+		// remove room features that are already set globally in the conference config
+		foreach ($features as $feature => $value) {
+			if (isset($config[$feature]) && $config[$feature] === $value) {
+				unset($config[$feature]);
+			}
+		}
+		
+		// if config is an object, the keys are already in the proper format
+		if ($conference instanceof ConferenceJson) {
+			return (array) $config;
+		}
+
+		$config = lowerCaseKeys($config);
 
 		// cleanup nested config from config.json input
 		unset($config['streamingConfig']);
@@ -54,20 +82,27 @@ function formatRooms($conference) {
 		unset($config['name']);
 		unset($config['slug']);
 		unset($config['capacity']);
-
+		if (isset($config['display']) && $config['display'] == $room->getScheduleName()) {
+			unset($config['display']);
+		}
+		if (isset($config['display']) && $config['display'] == $room->getScheduleName()) {
+			unset($config['display']);
+		}
+		if (isset($config['schedule_name']) && $config['schedule_name'] == $room->getDisplay()) {
+			unset($config['schedule_name']);
+		}
 		if (isset($config['chat'])) {
 			foreach ($config['chat'] as $k => $v) {
 				unset($config[$k]);
 			}
 		}
 
-
 		$struct[] = array(
 			'guid' => $room->getId(),
 			'slug' => $room->getSlug(),
-			'name' => /*$room->get('name') ?: */ $room->getScheduleName(),
+			'name' => $room->getDisplay(),
 			'streamId' => $room->getStream(),
-			'streamingConfig' => $config ? lowerCaseKeys($config) : null,
+			'streamingConfig' => $config ? $config : null,
 		);
 	}
 	return $struct;
