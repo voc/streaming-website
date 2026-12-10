@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../docs/config-schema.json",
+  "conference": {
+    "title": "40C3: Model Citizens",
+    "acronym": "40c3",
+    "description": "Live streaming from the 40th Chaos Communication Congress",
+    "keywords": [
+      "40C3", "Chaos Computer Club", "Video", "Media", "Streaming", "Hacker"
+    ],
+    "organizer": "CCC",
+    "start": "2026-12-24T10:00:00+01:00",
+    "end": "2026-12-30T18:30:00+01:00",
+    "streamingConfig": {
+      "features": {
+        "embed": true,
+        "relive": true,
+        "feedback": true,
+        "social": {
+          "hashtag": "#40C3",
+          "mastodon": true
+        },
+        "chat": {
+          "irc": true,
+          "matrix": true
+        }
+      },
+      "overviewPage": {
+        "sections": [
+          {
+            "title": "Main Halls",
+            "items": [
+              {
+                "slug": "access"
+              },
+              {
+                "slug": "distribute"
+              },
+              {
+                "slug": "fork"
+              },
+              {
+                "slug": "inspect"
+              },
+              {
+                "slug": "modify"
+              }
+            ]
+          },
+          {
+            "title": "Other",
+            "items": [
+              {
+                "slug": "sendezentrum"
+              },
+              {
+                "slug": "infobeamer"
+              }
+            ]
+          }
+        ]
+      },
+      "schedule": {
+        "url": "https://api.events.ccc.de/congress/2026/schedule.xml?room.tags=voc",
+        "index_offset": 0,
+        "scale": 7
+      },
+      "html": {
+        "banner": "<div class=\"congress\"></div><div class=\"congress-motto\"></div>",
+        "footer": "\n\t\tby <a href=\"https://ccc.de\">Chaos Computer Club e.V.</a> &\n\t\t<a href=\"https://c3voc.de\">C3VOC</a>\n\t",
+        "not_started": ""
+      }
+    },
+    "rooms": [
+      {
+        "guid": "1f2ddfbc-7e8c-5af7-b018-ccdac5b7f5c2",
+        "name": "access",
+        "slug": "access",
+        "streamId": "s1",
+        "streamingConfig": {
+          "wide": true,
+          "social": {
+            "hashtag": "#40C3access",
+            "mastodon": true
+          },
+          "chat": {
+            "matrix": {
+              "display": "#40c3-hall-access:events.ccc.de",
+              "url": "https://matrix.to/#/#40c3-hall-access:events.ccc.de"
+            },
+            "irc": {
+              "display": "#40c3-hall-access @ hackint",
+              "url": "https://chat.hackint.org/?join=40c3-hall-access"
+            }
+          }
+        }
+      },
+      {
+        "guid": "b36c394a-f75a-5c20-9f04-790d25d8144e",
+        "name": "distribute",
+        "slug": "distribute",
+        "streamId": "s2",
+        "streamingConfig": {
+          "social": {
+            "hashtag": "#40C3distribute",
+            "mastodon": true
+          },
+          "chat": {
+            "matrix": {
+              "display": "#40c3-hall-distribute:events.ccc.de",
+              "url": "https://matrix.to/#/#40c3-hall-distribute:events.ccc.de"
+            },
+            "irc": {
+              "display": "#40c3-hall-distribute @ hackint",
+              "url": "https://chat.hackint.org/?join=40c3-hall-distribute"
+            }
+          }
+        }
+      },
+      {
+        "guid": "fa2ed1b0-f982-59b5-88c5-34f18bfca97d",
+        "name": "fork",
+        "slug": "fork",
+        "streamId": "s3",
+        "streamingConfig": {
+          "social": {
+            "hashtag": "#40C3fork",
+            "mastodon": true
+          },
+          "chat": {
+            "matrix": {
+              "display": "#40c3-hall-fork:events.ccc.de",
+              "url": "https://matrix.to/#/#40c3-hall-fork:events.ccc.de"
+            },
+            "irc": {
+              "display": "#40c3-hall-fork @ hackint",
+              "url": "https://chat.hackint.org/?join=40c3-hall-fork"
+            }
+          }
+        }
+      },
+      {
+        "guid": "ccbea4db-856e-5f8f-9b2a-3876a6614009",
+        "name": "inspect",
+        "slug": "inspect",
+        "streamId": "s4",
+        "streamingConfig": {
+          "social": {
+            "hashtag": "#40C3inspect",
+            "mastodon": true
+          },
+          "chat": {
+            "matrix": {
+              "display": "#40c3-hall-inspect:events.ccc.de",
+              "url": "https://matrix.to/#/#40c3-hall-inspect:events.ccc.de"
+            },
+            "irc": {
+              "display": "#40c3-hall-inspect @ hackint",
+              "url": "https://chat.hackint.org/?join=40c3-hall-inspect"
+            }
+          }
+        }
+      },
+      {
+        "guid": "ce637ba3-bf74-5fab-b95f-b92a8b0c4903",
+        "name": "modify",
+        "slug": "modify",
+        "streamId": "s5",
+        "streamingConfig": {
+          "social": {
+            "hashtag": "#40C3modify",
+            "mastodon": true
+          },
+          "chat": {
+            "matrix": {
+              "display": "#40c3-hall-modify:events.ccc.de",
+              "url": "https://matrix.to/#/#40c3-hall-modify:events.ccc.de"
+            },
+            "irc": {
+              "display": "#40c3-hall-modify @ hackint",
+              "url": "https://chat.hackint.org/?join=40c3-hall-modify"
+            }
+          }
+        }
+      },
+      {
+        "guid": "5c5eabea-d2b4-515a-8df6-d10b05f70b88",
+        "name": "Sendezentrum",
+        "slug": "sendezentrum",
+        "streamId": "s6",
+        "streamingConfig": {
+          "display": "Sendezentrum Stage",
+          "display_short": "Sendezentrum",
+          "social": {
+            "hashtag": "#40C3sz",
+            "mastodon": true
+          },
+          "chat": {
+            "irc": false,
+            "matrix": {
+              "display": "#sendezentrum40c3:matrix.org",
+              "url": "https://matrix.to/#/#sendezentrum40c3:matrix.org"
+            }
+          }
+        }
+      },
+      {
+        "guid": "ff13477b-07c6-4df9-aee7-4a2aadc59102",
+        "name": "info-beamer",
+        "slug": "infobeamer",
+        "streamId": "infobeamer",
+        "streamingConfig": {
+          "display": "info-beamer",
+          "social": {
+            "mastodon": false
+          },
+          "chat": {
+            "irc": false,
+            "matrix": false
+          }
+        }
+      }
+    ]
+  }
+}
