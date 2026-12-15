@@ -1,0 +1,403 @@
+@import "../../../assets/css/_structure.less";
+
+@font-face {
+	font-family: 'Hack';
+	font-weight: normal;
+	src: url('assets/fonts/Hack-Regular.woff') format('woff');
+	src: url('assets/fonts/Hack-Regular.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Hack';
+	font-weight: bold;
+	src: url('assets/fonts/Hack-Bold.woff') format('woff');
+	src: url('assets/fonts/Hack-Bold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Jersey-10';
+	src: url('assets/fonts/jersey-10-latin-400-normal.woff') format('woff');
+	src: url('assets/fonts/jersey-10-latin-400-normal.woff2') format('woff2');
+}
+
+@color-0: #75B54B;
+@color-1: #13AEA3;
+@color-2: #999FCD;
+@color-3: #B78FBF;
+@color-4: #EB5D9D;
+@color-5: #EB6F83;
+@color-6: #F28931;
+@color-7: #FAB93E;
+@color-8: #7EAE83;
+@color-9: #3B5831;
+@color-10: #B69D93;
+@color-11: #584744;
+@color-A: #DFEED5;
+@color-B: #031202;
+
+@jumbotron-padding-y: 3rem;
+
+// often configured values (and their defaults):
+@brand-primary: @color-0;
+@body-bg: @color-B;
+@color-background: @color-B;
+@text-color: @color-0;
+
+
+@link-color: @color-9;
+@link-hover-color: @color-8;
+
+@btn-default-color: @color-A;
+@btn-default-bg: @color-9;
+@btn-default-border: @color-B;
+
+@panel-default-text: @color-0;
+@panel-default-heading-bg: @color-B;
+@panel-bg: @color-B;
+
+@navbar-height: 60px;
+@navbar-default-border: transparent;
+@navbar-default-bg-when-transparent: fadeout(@color-B, 30%);
+@navbar-default-bg: @navbar-default-bg-when-transparent;
+@navbar-default-color: @color-A;
+@navbar-default-link-color: @color-A;
+@navbar-default-link-hover-bg: @color-A;
+
+@legend-color: @brand-primary;
+@input-border-radius: 0;
+@border-radius-base: 0;
+//@cursor-disabled: @brand-primary-tint-04;
+
+body {
+	font-family: 'Hack', sans-serif;
+	font-variant: normal;
+}
+
+h1, h2, h3, h4, h5, h6, .panel-title {
+	font-family: 'Jersey-10', sans-serif;
+}
+
+h1, h2 {
+	color: @color-A;
+}
+
+.panel-title {
+	font-size: 2em;
+}
+
+.panel {
+	border-color: @brand-primary;
+	background-color: @color-background;
+	color: @text-color;
+	fill: @brand-primary;
+	border-radius: 0;
+
+	&:hover {
+		background-color: @brand-primary !important;
+		color: @color-B;
+		border-color: @color-B;
+
+		.panel-heading {
+			background-color: @brand-primary !important;
+			color: @color-B;
+		}
+
+		.panel-body {
+			border-top: 1px solid @color-B;
+			background-color: @brand-primary !important;
+			color: @color-B;
+		}
+
+		fill: transparent;
+
+		a {
+			color: @color-B;
+		}
+	}
+
+	&:active {
+		border: 1px solid @color-background;
+		background-color: @brand-primary !important;
+		color: @color-B;
+		fill: @color-B;
+
+		a {
+			color: @color-B;
+		}
+	}
+}
+
+.panel-body {
+	height: 100%;
+	border-top: 1px solid @brand-primary;
+	border-radius: 0;
+}
+
+.panel-heading {
+	display: grid;
+	border: none;
+	border-radius: 0;
+	grid-template-columns: auto 1.75rem;
+	font-family: 'Jersey-10', sans-serif;
+	font-weight: 100;
+	font-size: 1em;
+	color: @brand-primary;
+	margin-left: 0;
+}
+
+.panel-title {
+	margin-left: 0;
+	font-kerning: none;
+}
+
+::selection {
+	background-color: @color-A;
+	color: @color-B;
+}
+
+footer, .navbar-default {
+	text-decoration: underline;
+	background: linear-gradient(90deg, @navbar-default-bg-when-transparent 0%, @color-B 15%, @color-B 85%, @navbar-default-bg-when-transparent 100%);
+}
+
+.navbar-brand {
+	color: @brand-primary;
+	font-family: 'Hack', sans-serif;
+	font-weight: bold;
+	letter-spacing: 0.025em;
+	text-transform: uppercase;
+
+	.icon {
+		background: url('/configs/conferences/40c3/assets/img/40C3_Logo_A.svg') center no-repeat !important;
+		background-size: contain;
+	}
+}
+
+// To have boring blank background, comment out from "COMMENT_START" until "COMMENT_END"
+
+// COMMENT_START
+html {
+	height: 100%;
+}
+
+body.overview {
+	position: relative;
+	overflow-x: hidden;
+	isolation: isolate;
+	height: 100%;
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: -15%;
+		left: -15%;
+		width: 110%;
+		height: 110%;
+		z-index: -1;
+		pointer-events: none;
+
+		// 5 layers = 5 rows inside an infinitely repeating 1100px vertical cycle
+		background-image:
+			url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
+			url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
+			url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
+			url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
+			url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg');
+
+		// Infinitely repeats both horizontally and vertically down past the footer
+		background-repeat: repeat;
+
+		// 786px tile width = ~600px artwork + ~186px horizontal gap
+		// 1730px tile height = 5 rows × 346px vertical spacing (keeps SVG aspect ratio intact!)
+		background-size: 786px 1730px;
+
+		// 5 staggered rows (each shifted by a prime-like offset + 346px down)
+		background-position:
+			30px   50px,
+			455px  396px,
+			180px  742px,
+			595px  1088px,
+			305px  1434px;
+
+		transform: rotate(-4deg);
+	}
+}
+// COMMENT_END
+
+a {
+	color: inherit;
+}
+
+a:hover {
+	text-decoration: none;
+	color: @link-hover-color;
+}
+
+a:active {
+	color: @brand-primary;
+}
+
+.bg-theme {
+	background-color: @color-background;
+	color: @text-color;
+}
+
+// Single stream page
+@nav-link-hover-bg: @brand-primary;
+@nav-tabs-border-color: @brand-primary;
+@nav-tabs-link-hover-border-color: @brand-primary;
+@nav-tabs-active-link-hover-bg: @color-B;
+@nav-tabs-active-link-hover-color: @brand-primary;
+@nav-tabs-active-link-hover-border-color: @brand-primary;
+@nav-tabs-justified-link-border-color: @brand-primary;
+@nav-tabs-justified-active-link-border-color: @brand-primary;
+
+.navbar-btn:hover {
+	background-color: @brand-primary;
+	border-color: @brand-primary;
+	color: @color-B;
+}
+
+.nav-tabs {
+	font-weight: bold;
+	color: @brand-primary;
+
+	li.active>a {
+		background-color: @brand-primary;
+		color: @color-B;
+
+		&:hover {
+			background-color: @brand-primary;
+			color: @color-B;
+		}
+	}
+
+	li>a {
+		border-color: @brand-primary;
+
+		&:hover {
+			background-color: @brand-primary;
+			color: @color-B;
+		}
+	}
+}
+
+.schedule {
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		color: inherit !important;
+	}
+
+	.block h3 {
+		font-size: 16px;
+	}
+
+	.room {
+		color: @color-A;
+	}
+
+	.room.highlight {
+		color: @color-0;
+
+		.block {
+			background-color: @color-background;
+
+			&.pause,
+			&.optout,
+			&.daychange {
+				color: @color-0;
+			}
+		}
+
+		a:hover {
+			color: @color-0;
+		}
+	}
+
+	.block {
+
+		&.pause,
+		&.optout,
+		&.daychange {
+			color: @brand-primary;
+			background-color: @color-background;
+			text-shadow: none;
+		}
+	}
+
+	.now {
+		opacity: 80%;
+
+		.label {
+			color: @brand-primary;
+		}
+	}
+}
+
+#schedule-event-detail-popover {
+	a {
+		text-decoration: underline;
+	}
+	border: 1px solid @brand-primary;
+	background-color: @color-background;
+
+	#modal-header {
+		background-color: @color-background;
+		border-bottom: 1px solid @brand-primary;
+	}
+
+	#modal-title {
+		margin: 0;
+		font-size: 16px;
+		padding-left: 1em;
+		color: @brand-primary !important;
+	}
+
+	#modal-body {
+		color: white;
+		padding: 0.5em 1em;
+	}
+
+	dl {
+		margin-bottom: 0;
+	}
+
+	hr {
+		display: none;
+	}
+
+	button.close {
+		padding: 1rem 1.25rem;
+		font-size: 18px;
+	}
+}
+
+// set player seekbar color
+.video-wrap .media-control.live[data-media-control] .media-control-layer[data-controls] .bar-container[data-seekbar] .bar-background[data-seekbar] .bar-fill-2[data-seekbar] {
+	background-color: @brand-primary !important;
+}
+
+// relive page
+.alert-info {
+	background-color: @color-background;
+	border-color: @color-8;
+	color: @color-8;
+}
+
+.panel-warning {
+	border-color: @color-7;
+	color: @color-7;
+
+	&>.panel-heading {
+		color: @color-0;
+		background-color: @color-background;
+	}
+
+	&>.panel-body {
+		border-top: 1px solid @color-0;
+	}
+}
