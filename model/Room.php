@@ -239,7 +239,6 @@ class Room
 	}
 
 	public function hasChat() {
-		$chat = $this->get('CHAT');
 		return $this->hasIrc() || $this->hasWebchat() || $this->hasTwitter();
 	}
 
