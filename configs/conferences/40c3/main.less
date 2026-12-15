@@ -140,7 +140,7 @@ h1, h2 {
 	grid-template-columns: auto 1.75rem;
 	font-family: 'Jersey-10', sans-serif;
 	font-weight: 100;
-	font-size: 1em;
+	font-size: 1.2em;
 	color: @brand-primary;
 	margin-left: 0;
 }
@@ -197,12 +197,11 @@ body.overview {
 		pointer-events: none;
 
 		// 5 layers = 5 rows inside an infinitely repeating 1100px vertical cycle
-		background-image:
-			url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
-			url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
-			url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
-			url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
-			url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg');
+		background-image: url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
+		url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
+		url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
+		url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg'),
+		url('/configs/conferences/40c3/assets/img/Pattern0_Modified.svg');
 
 		// Infinitely repeats both horizontally and vertically down past the footer
 		background-repeat: repeat;
@@ -212,16 +211,16 @@ body.overview {
 		background-size: 786px 1730px;
 
 		// 5 staggered rows (each shifted by a prime-like offset + 346px down)
-		background-position:
-			30px   50px,
-			455px  396px,
-			180px  742px,
-			595px  1088px,
-			305px  1434px;
+		background-position: 30px 50px,
+		455px 396px,
+		180px 742px,
+		595px 1088px,
+		305px 1434px;
 
 		transform: rotate(-4deg);
 	}
 }
+
 // COMMENT_END
 
 a {
@@ -262,7 +261,7 @@ a:active {
 	font-weight: bold;
 	color: @brand-primary;
 
-	li.active>a {
+	li.active > a {
 		background-color: @brand-primary;
 		color: @color-B;
 
@@ -272,7 +271,7 @@ a:active {
 		}
 	}
 
-	li>a {
+	li > a {
 		border-color: @brand-primary;
 
 		&:hover {
@@ -292,8 +291,10 @@ a:active {
 		color: inherit !important;
 	}
 
+	letter-spacing: 0.025em;
+
 	.block h3 {
-		font-size: 16px;
+		font-size: 18px;
 	}
 
 	.room {
@@ -342,6 +343,7 @@ a:active {
 	a {
 		text-decoration: underline;
 	}
+
 	border: 1px solid @brand-primary;
 	background-color: @color-background;
 
@@ -392,12 +394,12 @@ a:active {
 	border-color: @color-7;
 	color: @color-7;
 
-	&>.panel-heading {
+	& > .panel-heading {
 		color: @color-0;
 		background-color: @color-background;
 	}
 
-	&>.panel-body {
+	& > .panel-body {
 		border-top: 1px solid @color-0;
 	}
 }
