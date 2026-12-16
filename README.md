@@ -43,6 +43,14 @@ apt install php php-curl php-xml
 ./download.sh
 ```
 
+### Audiospur per Link auswählen
+
+Mit dem Query-Parameter `audio` lässt sich eine angebotene Audiosprache bzw. Spur
+vorauswählen, zum Beispiel `/40c3/access?audio=translated` oder
+`/40c3/access?audio=translated2`. Welche Kennungen verfügbar sind, hängt vom
+Stream ab. Ist die gewünschte Spur nicht vorhanden, bleibt die Standardspur
+aktiv. Die Auswahl kann anschließend im Player geändert werden.
+
 ## Konfiguration der einzelnen Konferenzen
 
 Die Seite kann für mehrere parallel laufende Konferenzen gleichzeitig verwendet

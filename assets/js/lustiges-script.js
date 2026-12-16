@@ -51,7 +51,7 @@ $(function() {
 			poster: $player.data("poster"),
 			audioOnly: !!$player.data("audio-only"),
 			h264Only: !!$player.data("h264-only"),
-			preferredAudioLanguage: $player.data("preferred-language"),
+			preferredAudioLanguage: new URLSearchParams(location.search).get('audio') || $player.data("preferred-language"),
 			events: {
 				onReady: function() {
 					var player = this;
