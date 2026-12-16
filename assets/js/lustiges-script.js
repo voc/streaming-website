@@ -3,7 +3,7 @@ $(function() {
 	function deserialize(string) {
 	  var result = {};
 	  if (string) {
-	    var parts = string.split(/&|\?/);
+	    var parts = string.split(/&|\?|#/);
 	    for (var i = 0; i < parts.length; i++) {
 	      var part = parts[i].split("=");
 	      if (part.length === 2)
@@ -11,6 +11,61 @@ $(function() {
 	    }
 	  }
 	  return result;
+	}
+
+	// List the audio languages of the current playback in stream order
+	// (index 0 = native, 1 = first translation, ...).
+	function getAudioLanguages(playback) {
+		if (playback.audioLanguages) // shaka (DASH)
+			return Array.from(playback.audioLanguages);
+		if (playback._hls) // hls.js
+			return playback._hls.audioTracks.map(function(t) { return t.lang || t.name; });
+		if (playback.el && playback.el.audioTracks) // native HLS (Safari)
+			return Array.from(playback.el.audioTracks).map(function(t) { return t.language || t.label; });
+		return [];
+	}
+
+	function setAudioLanguage(player, playback, language) {
+		// prefer the player's audio track selector, so its menu stays in sync
+		var selector = player.core.getPlugin && player.core.getPlugin('audio_track_selector');
+		if (selector && typeof selector._setLanguage === 'function') {
+			selector._setLanguage(language);
+		} else if (playback.selectAudioLanguage) {
+			playback.selectAudioLanguage(language);
+		} else if (playback._hls) {
+			var hlsTrack = playback._hls.audioTracks.find(function(t) { return t.lang == language || t.name === language; });
+			if (hlsTrack) playback._hls.audioTrack = hlsTrack.id;
+		} else if (playback.el && playback.el.audioTracks) {
+			Array.from(playback.el.audioTracks).forEach(function(t) {
+				t.enabled = (t.language == language || t.label === language);
+			});
+		}
+	}
+
+	// Deeplink to an audio track via URL hash, same scheme as media.ccc.de:
+	//   #c=<n>    audio channel index (0 = native, 1 = first translation, ...)
+	//   #l=<iso>  ISO-639-2 language code, used if c is absent or unavailable
+	// e.g. /39c3/one#l=deu&c=1
+	// Returns true if the requested track was found and selected.
+	function applyAudioTrackFromHash(player, playback) {
+		var params = deserialize(location.hash);
+		if (params.c === undefined && params.l === undefined)
+			return true;
+
+		var languages = getAudioLanguages(playback);
+		if (languages.length < 2)
+			return false;
+
+		var channel = parseInt(params.c, 10);
+		var language = (!isNaN(channel) && channel >= 0 && channel < languages.length)
+			? languages[channel]
+			: languages.find(function(l) { return l === params.l; });
+
+		if (!language)
+			return false;
+
+		setAudioLanguage(player, playback, language);
+		return true;
 	}
 
 	(function(strings) {
@@ -57,6 +112,19 @@ $(function() {
 					var player = this;
 					var playback = player.core.getCurrentContainer().playback;
 					var params = deserialize(location.href)
+
+					// audio tracks are known once levels are parsed (hls.js, shaka)
+					// or once playback started (native HLS), so try on both
+					var audioTrackApplied = false;
+					function tryApplyAudioTrack() {
+						if (!audioTrackApplied)
+							audioTrackApplied = applyAudioTrackFromHash(player, playback);
+					}
+					playback.on(Clappr.Events.PLAYBACK_LEVELS_AVAILABLE, tryApplyAudioTrack);
+					playback.once(Clappr.Events.PLAYBACK_PLAY, tryApplyAudioTrack);
+					$(window).on('hashchange', function() {
+						audioTrackApplied = applyAudioTrackFromHash(player, playback);
+					});
 
 					playback.once(Clappr.Events.PLAYBACK_PLAY, function() {
 
@@ -274,7 +342,9 @@ $(function() {
 		clearInterval(updateInterval);
 	}
 
-	if(window.location.hash == '' || window.location.hash == '#schedule' || window.location.href.indexOf('/schedule') != -1)
+	// a hash with parameters (e.g. audio track deeplink #c=1) is no tab anchor
+	var isTabHash = window.location.hash != '' && window.location.hash.indexOf('=') == -1;
+	if(!isTabHash || window.location.hash == '#schedule' || window.location.href.indexOf('/schedule') != -1)
 		on();
 
 	// trigger when a tab was changed
