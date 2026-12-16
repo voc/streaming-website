@@ -58,6 +58,17 @@ $(function() {
 					var playback = player.core.getCurrentContainer().playback;
 					var params = deserialize(location.href)
 
+					function applyAudioHash() {
+						var audio = new URLSearchParams(location.hash.slice(1));
+						if (!audio.has('c') && !audio.has('l')) return;
+						var channel = audio.get('c');
+						var selector = player.core.getPlugin('audio_track_selector');
+						if (selector && selector.selectAudioTrack)
+							selector.selectAudioTrack(channel === null || channel.trim() === '' ? undefined : Number(channel), audio.get('l'));
+					}
+					applyAudioHash();
+					$(window).on('hashchange', applyAudioHash);
+
 					playback.once(Clappr.Events.PLAYBACK_PLAY, function() {
 
 						// Allow custom skip via URL
@@ -274,7 +285,7 @@ $(function() {
 		clearInterval(updateInterval);
 	}
 
-	if(window.location.hash == '' || window.location.hash == '#schedule' || window.location.href.indexOf('/schedule') != -1)
+	if(window.location.hash == '' || window.location.hash == '#schedule' || window.location.hash.indexOf('=') != -1 || window.location.href.indexOf('/schedule') != -1)
 		on();
 
 	// trigger when a tab was changed
