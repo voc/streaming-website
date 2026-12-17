@@ -63,8 +63,11 @@ $(function() {
 						if (!audio.has('c') && !audio.has('l')) return;
 						var channel = audio.get('c');
 						var selector = player.core.getPlugin('audio_track_selector');
-						if (selector && selector.selectAudioTrack)
-							selector.selectAudioTrack(channel === null || channel.trim() === '' ? undefined : Number(channel), audio.get('l'));
+						if (!selector || !selector.selectAudioTrackIndex) return;
+						if (channel === null || channel.trim() === '')
+							selector.selectAudioTrackLanguage(audio.get('l'));
+						else
+							selector.selectAudioTrackIndex(Number(channel), audio.get('l'));
 					}
 					applyAudioHash();
 					$(window).on('hashchange', applyAudioHash);
