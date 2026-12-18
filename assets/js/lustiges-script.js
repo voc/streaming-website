@@ -51,12 +51,26 @@ $(function() {
 			poster: $player.data("poster"),
 			audioOnly: !!$player.data("audio-only"),
 			h264Only: !!$player.data("h264-only"),
-			preferredAudioLanguage: $player.data("preferred-language"),
+			preferredAudioLanguage: new URLSearchParams(location.search).get('audio') || $player.data("preferred-language"),
 			events: {
 				onReady: function() {
 					var player = this;
 					var playback = player.core.getCurrentContainer().playback;
 					var params = deserialize(location.href)
+
+					function applyAudioHash() {
+						var audio = new URLSearchParams(location.hash.slice(1));
+						if (!audio.has('c') && !audio.has('l')) return;
+						var channel = audio.get('c');
+						var selector = player.core.getPlugin('audio_track_selector');
+						if (!selector || !selector.selectAudioTrackIndex) return;
+						if (channel === null || channel.trim() === '')
+							selector.selectAudioTrackLanguage(audio.get('l'));
+						else
+							selector.selectAudioTrackIndex(Number(channel), audio.get('l'));
+					}
+					applyAudioHash();
+					$(window).on('hashchange', applyAudioHash);
 
 					playback.once(Clappr.Events.PLAYBACK_PLAY, function() {
 
@@ -274,7 +288,7 @@ $(function() {
 		clearInterval(updateInterval);
 	}
 
-	if(window.location.hash == '' || window.location.hash == '#schedule' || window.location.href.indexOf('/schedule') != -1)
+	if(window.location.hash == '' || window.location.hash == '#schedule' || window.location.hash.indexOf('=') != -1 || window.location.href.indexOf('/schedule') != -1)
 		on();
 
 	// trigger when a tab was changed
