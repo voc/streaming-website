@@ -210,7 +210,6 @@
         }
       },
       {
-        "guid": "5c5eabea-d2b4-515a-8df6-d10b05f70b88",
         "name": "Chaos Mauldasch",
         "slug": "chaos-mauldasch",
         "streamId": "chaosmauldasch",
@@ -225,7 +224,6 @@
         }
       },
       {
-        "guid": "5c5eabea-d2b4-515a-8df6-d10b05f70b88",
         "name": "Critical Decentralisation Cluster",
         "slug": "critical-decentralisation-cluster",
         "streamId": "cdc",
