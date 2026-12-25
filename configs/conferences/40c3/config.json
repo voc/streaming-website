@@ -224,6 +224,7 @@
         }
       },
       {
+        "guid": "67b6a9a1-a01f-4a97-b7e0-c4add8083ef7",
         "name": "Critical Decentralisation Cluster",
         "slug": "critical-decentralisation-cluster",
         "streamId": "cdc",
