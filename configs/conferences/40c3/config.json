@@ -59,6 +59,9 @@
                 "slug": "critical-decentralisation-cluster"
               },
               {
+                "slug": "c3lounge"
+              },
+              {
                 "slug": "infobeamer"
               }
             ]
@@ -228,6 +231,21 @@
         "name": "Critical Decentralisation Cluster",
         "slug": "critical-decentralisation-cluster",
         "streamId": "cdc",
+        "streamingConfig": {
+          "social": {
+            "mastodon": false
+          },
+          "chat": {
+            "irc": false,
+            "matrix": false
+          }
+        }
+      },
+      {
+        "guid": "fd9d8ea5-f5df-466b-aba0-7267aeacdc8b",
+        "name": "c3lounge",
+        "slug": "c3lounge",
+        "streamId": "s127",
         "streamingConfig": {
           "social": {
             "mastodon": false
