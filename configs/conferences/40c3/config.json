@@ -94,7 +94,7 @@
           "chat": {
             "matrix": {
               "display": "#40c3-hall-access:events.ccc.de",
-              "url": "https://matrix.to/#/%2340c3-hall-access:events.ccc.de"
+              "url": "https://matrix.to/#/%%2340c3-hall-access:events.ccc.de"
             },
             "irc": {
               "display": "#40c3-hall-access @ hackint",
@@ -116,7 +116,7 @@
           "chat": {
             "matrix": {
               "display": "#40c3-hall-distribute:events.ccc.de",
-              "url": "https://matrix.to/#/%2340c3-hall-distribute:events.ccc.de"
+              "url": "https://matrix.to/#/%%2340c3-hall-distribute:events.ccc.de"
             },
             "irc": {
               "display": "#40c3-hall-distribute @ hackint",
@@ -138,7 +138,7 @@
           "chat": {
             "matrix": {
               "display": "#40c3-hall-fork:events.ccc.de",
-              "url": "https://matrix.to/#/%2340c3-hall-fork:events.ccc.de"
+              "url": "https://matrix.to/#/%%2340c3-hall-fork:events.ccc.de"
             },
             "irc": {
               "display": "#40c3-hall-fork @ hackint",
@@ -160,7 +160,7 @@
           "chat": {
             "matrix": {
               "display": "#40c3-hall-inspect:events.ccc.de",
-              "url": "https://matrix.to/#/%2340c3-hall-inspect:events.ccc.de"
+              "url": "https://matrix.to/#/%%2340c3-hall-inspect:events.ccc.de"
             },
             "irc": {
               "display": "#40c3-hall-inspect @ hackint",
@@ -182,7 +182,7 @@
           "chat": {
             "matrix": {
               "display": "#40c3-hall-modify:events.ccc.de",
-              "url": "https://matrix.to/#/%2340c3-hall-modify:events.ccc.de"
+              "url": "https://matrix.to/#/%%2340c3-hall-modify:events.ccc.de"
             },
             "irc": {
               "display": "#40c3-hall-modify @ hackint",
@@ -207,7 +207,7 @@
             "irc": false,
             "matrix": {
               "display": "#sendezentrum40c3:matrix.org",
-              "url": "https://matrix.to/#/%23sendezentrum40c3:matrix.org"
+              "url": "https://matrix.to/#/%%23sendezentrum40c3:matrix.org"
             }
           }
         }
