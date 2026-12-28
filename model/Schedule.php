@@ -5,6 +5,7 @@ class Schedule
 	private $conference;
 	private $program;
 	private $mapping = null;
+	private $guidMapping = null;
 	private $roomGuids = array();
 	private $roomScheduleNames = array();
 
@@ -43,8 +44,27 @@ class Schedule
 	}
 
 	public function isRoomMapped($scheduleRoom) {
+		return $this->findRoomSlug($scheduleRoom) !== null;
+	}
+
+	/**
+	 * Find the slug of the configured room for a schedule room name.
+	 * The name takes priority, the room GUID is only used as fallback.
+	 *
+	 * Reads $this->roomGuids directly, as this is also called while getSchedule()
+	 * is still running; calling getRoomGuid() here would recurse.
+	 */
+	private function findRoomSlug($scheduleRoom) {
 		$mapping = $this->getScheduleToRoomSlugMapping();
-		return isset( $mapping[$scheduleRoom] );
+		if (isset($mapping[$scheduleRoom])) {
+			return $mapping[$scheduleRoom];
+		}
+
+		$guid = $this->roomGuids[$scheduleRoom] ?? '';
+		if ($guid === '') {
+			return null;
+		}
+		return $this->getGuidToRoomSlugMapping()[$guid] ?? null;
 	}
 
 	public function isOptout($event) {
@@ -55,9 +75,12 @@ class Schedule
 	}
 
 	public function getMappedRoom($scheduleRoom) {
-		$mapping = $this->getScheduleToRoomSlugMapping();
-		$room = isset($mapping[$scheduleRoom]) ? $mapping[$scheduleRoom] : "";
-		return $this->getConference()->getRoomIfExists( $room );
+		// the GUID fallback needs the room GUIDs from the schedule
+		if (!isset($this->program) && $this->getGuidToRoomSlugMapping()) {
+			$this->getSchedule();
+		}
+
+		return $this->getConference()->getRoomIfExists( $this->findRoomSlug($scheduleRoom) ?? "" );
 	}
 
 	public function getScheduleDisplayTime($basetime = null)
@@ -407,5 +430,21 @@ class Schedule
 			}
 		}
 		return $this->mapping;
+	}
+
+	private function getGuidToRoomSlugMapping()
+	{
+		if ($this->guidMapping === null) {
+			$this->guidMapping = array();
+			foreach($this->getConference()->get('ROOMS') as $slug => $room)
+			{
+				// json has 'guid', config.php has 'GUID'
+				$guid = $room['guid'] ?? $room['GUID'] ?? '';
+				if ($guid !== '') {
+					$this->guidMapping[$guid] = $slug;
+				}
+			}
+		}
+		return $this->guidMapping;
 	}
 }

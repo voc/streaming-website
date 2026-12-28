@@ -49,7 +49,8 @@ class Relive
 		$talks = file_get_contents($this->getJsonCache());
 		$talks = (array)json_decode($talks, true);
 
-		$mapping = $this->getScheduleToRoomMapping();
+		$schedule = $this->getConference()->getSchedule();
+		$rooms = array();
 
 		usort($talks, function($a, $b) {
 			// first, make sure that live talks are always on top
@@ -96,9 +97,13 @@ class Relive
 				]).url_params();
 			}
 
-			if(isset($mapping[$talk['room']]))
+			$roomName = $talk['room'];
+			if(!array_key_exists($roomName, $rooms))
+				$rooms[$roomName] = $schedule->getMappedRoom($roomName);
+
+			$room = $rooms[$roomName];
+			if($room)
 			{
-				$room = $mapping[$talk['room']];
 				$talk['room'] = $room->getDisplay();
 				$talk['roomlink'] = $room->getLink();
 			}
@@ -132,24 +137,4 @@ class Relive
 		
 		return $this->talks_by_code[$id];
 	}
-
-	private function getScheduleToRoomMapping()
-	{
-		$schedule = $this->getConference()->getSchedule();
-		$mapping = array();
-
-		foreach($schedule->getScheduleToRoomSlugMapping() as $schedule => $slug)
-		{
-			try {
-				$mapping[$schedule] = $this->getConference()->getRoom($slug);
-			}
-			catch(NotFoundException $e)
-			{
-				//
-			}
-		}
-
-		return $mapping;
-	}
-
 }
