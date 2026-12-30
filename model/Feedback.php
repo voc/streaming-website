@@ -32,6 +32,17 @@ class Feedback
 			isset($_POST['issuetext']);
 	}
 
+	public function getValidationError($info)
+	{
+		foreach(['issuetext', 'provider', 'datetime'] as $field)
+		{
+			if(isset($info[$field]) && is_string($info[$field]) && preg_match('#https?://#i', $info[$field]))
+				return 'Links are not allowed in feedback. Please remove any http:// or https:// URLs and describe the problem in plain text.';
+		}
+
+		return null;
+	}
+
 	public function store($info)
 	{
 		$db = new PDO($this->get('DSN'));

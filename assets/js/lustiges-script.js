@@ -290,7 +290,20 @@ $(function() {
 $(function() {
 	$('.feedback-form').on('submit', function(e) {
 		e.preventDefault();
-		var $form = $(this);
+		var $form = $(this),
+			$validationError = $form.find('.feedback-validation-error'),
+			linkError = 'Links are not allowed in feedback. Please remove any http:// or https:// URLs and describe the problem in plain text.';
+
+		$validationError.hide().text('');
+
+		var hasLink = $form.find('textarea, input[type=text]').filter(function() {
+			return /https?:\/\//i.test($(this).val());
+		}).length > 0;
+
+		if(hasLink) {
+			$validationError.text(linkError).show();
+			return;
+		}
 
 		$('.feedback-form').hide();
 		$.ajax({
@@ -300,7 +313,12 @@ $(function() {
 			success: function() {
 				$('.feedback-thankyou').show();
 			},
-			error: function() {
+			error: function(xhr) {
+				if(xhr.status == 400 && xhr.responseJSON && xhr.responseJSON.error) {
+					$validationError.text(xhr.responseJSON.error).show();
+					$('.feedback-form').show();
+					return;
+				}
 				$('.feedback-error').show();
 			}
 		});
