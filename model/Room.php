@@ -239,9 +239,7 @@ class Room
 	}
 
 	public function hasChat() {
-		$chat = $this->get('CHAT');
-		return ((is_array($chat) ? count($chat) : $chat) && $this->getConference()->has('CHAT'))
-			|| $this->hasIrc() || $this->hasWebchat() || $this->hasTwitter();
+		return $this->hasIrc() || $this->hasWebchat() || $this->hasTwitter();
 	}
 
 	public function hasEmbed() {
